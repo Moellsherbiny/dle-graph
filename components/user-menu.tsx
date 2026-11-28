@@ -114,13 +114,6 @@ export function UserMenu() {
             </div>
           </Dropdown.Item>
 
-          <Dropdown.Item id="settings" textValue="الإعدادات">
-            <div className="flex w-full items-center gap-2">
-              <Gear className="size-4" />
-              <Label>الإعدادات</Label>
-            </div>
-          </Dropdown.Item>
-
           <Dropdown.Item id="logout" textValue="تسجيل الخروج" variant="danger">
             <div className="flex w-full items-center gap-2">
               <ArrowRightFromSquare className="size-4 text-danger" />

@@ -78,12 +78,6 @@ export const teacherMainNavItems: NavItem[] = [
 
 export const communicationNavItems: NavItem[] = [
   {
-    label: "التواصل",
-    href: "/dashboard/communication",
-    icon: Persons,
-    description: "التواصل والتعاون مع الطلاب والمعلمين",
-  },
-  {
     label: "الرسائل",
     href: "/dashboard/messages",
     icon: Comment,
@@ -101,12 +95,6 @@ export const accountNavItems: NavItem[] = [
     href: "/dashboard/profile",
     icon: Person,
     description: "عرض وتعديل بياناتك الشخصية",
-  },
-  {
-    label: "الإعدادات",
-    href: "/dashboard/settings",
-    icon: Gear,
-    description: "إدارة تفضيلات التطبيق والحساب",
   },
 ];
 

@@ -5,23 +5,25 @@ import {
   Avatar,
   Button,
   Card,
-  InputGroup,
   Label,
-  Switch,
+  Description,
+  FieldError,
+  InputGroup,
   TextField,
+  Modal,
+  toast,
 } from "@heroui/react";
 
 import {
   Person,
   Envelope,
   Smartphone,
-  GraduationCap,
   ShieldCheck,
-  BookOpen,
-  Target,
-  Picture,
   FloppyDisk,
+  EyeClosed,
 } from "@gravity-ui/icons";
+import { changePassword } from "@/actions/settings/change-password";
+import { Eye } from "lucide-react";
 
 type ProfileUser = {
   id: string;
@@ -40,7 +42,6 @@ type ProfileUser = {
     strugglingFlag: boolean;
   } | null;
   isVerified: boolean;
-
 };
 
 type Props = {
@@ -53,20 +54,92 @@ const roleLabels: Record<ProfileUser["role"], string> = {
   ADMIN: "مدير",
 };
 
+function getPasswordStrength(password: string) {
+  let score = 0;
+  if (password.length >= 8) score++;
+  if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+  if (/\d/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+
+  const levels = [
+    { label: "ضعيفة جدًا", className: "bg-danger-500" },
+    { label: "ضعيفة", className: "bg-danger-400" },
+    { label: "متوسطة", className: "bg-warning-400" },
+    { label: "قوية", className: "bg-success-400" },
+    { label: "قوية جدًا", className: "bg-success-600" },
+  ];
+
+  return { score, ...levels[score] };
+}
+
 export default function ProfileClient({ user }: Props) {
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
+
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [name, setName] = useState(user.name ?? "");
   const [phone, setPhone] = useState(user.phone ?? "");
 
-  const [preferSimplified, setPreferSimplified] = useState(
-    user.studentProfile?.preferSimplified ?? false,
-  );
-  const [preferSplitIntoParts, setPreferSplitIntoParts] = useState(
-    user.studentProfile?.preferSplitIntoParts ?? false,
-  );
-  const [preferGraphics, setPreferGraphics] = useState(
-    user.studentProfile?.preferGraphics ?? true,
-  );
+  const isNewPasswordTooShort =
+    newPassword.length > 0 && newPassword.length < 8;
+  const isConfirmMismatched =
+    confirmPassword.length > 0 && confirmPassword !== newPassword;
+  const passwordStrength = getPasswordStrength(newPassword);
 
+  const resetPasswordFields = () => {
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+    setShowCurrentPassword(false);
+    setShowNewPassword(false);
+    setShowConfirmPassword(false);
+  };
+
+  const handleChangePassword = async () => {
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      toast.warning("أكمل جميع حقول كلمة المرور.");
+      return;
+    }
+
+    if (newPassword.length < 8) {
+      toast.warning("كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل.");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      toast.danger("كلمتا المرور الجديدتان غير متطابقتين.");
+      return;
+    }
+
+    try {
+      setIsChangingPassword(true);
+
+      const result = await changePassword({
+        currentPassword,
+        newPassword,
+        confirmPassword,
+      });
+
+      if (!result.success) {
+        toast.danger(result.message);
+        return;
+      }
+
+      toast.success("تم تغيير كلمة المرور بنجاح.");
+      resetPasswordFields();
+      setIsPasswordModalOpen(false);
+    } catch (error) {
+      console.error("Failed to change password:", error);
+      toast.danger("حدث خطأ أثناء تغيير كلمة المرور. حاول مرة أخرى.");
+    } finally {
+      setIsChangingPassword(false);
+    }
+  };
   const profile = user.studentProfile;
   const isStudent = user.role === "STUDENT";
 
@@ -87,7 +160,10 @@ export default function ProfileClient({ user }: Props) {
         <div className="flex items-center gap-4">
           <Avatar className="h-16 w-16 text-base">
             {user.image ? (
-              <Avatar.Image src={user.image} alt={user.name ?? "صورة المستخدم"} />
+              <Avatar.Image
+                src={user.image}
+                alt={user.name ?? "صورة المستخدم"}
+              />
             ) : null}
             <Avatar.Fallback>{initials}</Avatar.Fallback>
           </Avatar>
@@ -118,10 +194,6 @@ export default function ProfileClient({ user }: Props) {
             </div>
           </div>
         </div>
-
-        {isStudent && profile ? (
-          <ScoreSummary score={profile.overallAverageScore} attempts={profile.totalAttempts} />
-        ) : null}
       </div>
 
       {profile?.strugglingFlag ? (
@@ -131,9 +203,14 @@ export default function ProfileClient({ user }: Props) {
       ) : null}
 
       {/* Content */}
-      <div className={`grid gap-6 ${isStudent && profile ? "lg:grid-cols-5" : ""}`}>
+      <div
+        className="grid gap-6"
+      >
         {/* Personal information */}
-        <Card variant="secondary" className={isStudent && profile ? "lg:col-span-3" : ""}>
+        <Card
+          variant="secondary"
+          className={isStudent && profile ? "lg:col-span-3" : ""}
+        >
           <Card.Header>
             <Card.Title>المعلومات الشخصية</Card.Title>
             <Card.Description>بيانات الحساب الأساسية</Card.Description>
@@ -179,8 +256,6 @@ export default function ProfileClient({ user }: Props) {
                 />
               </InputGroup>
             </TextField>
-
-            
           </Card.Content>
 
           <Card.Footer>
@@ -190,130 +265,200 @@ export default function ProfileClient({ user }: Props) {
             </Button>
           </Card.Footer>
         </Card>
-
-        {/* Learning preferences */}
-        {isStudent && profile ? (
-          <Card variant="transparent" className="lg:col-span-2">
-            <Card.Header>
-              <Card.Title>تفضيلات التعلم</Card.Title>
-              <Card.Description>لتخصيص طريقة عرض المحتوى لك</Card.Description>
-            </Card.Header>
-
-            <Card.Content className="space-y-2.5">
-              <PreferenceToggle
-                icon={<BookOpen className="h-4 w-4" />}
-                title="محتوى مبسّط"
-                description="عرض الدروس بطريقة أسهل"
-                checked={preferSimplified}
-                onChange={setPreferSimplified}
-              />
-              <PreferenceToggle
-                icon={<BookOpen className="h-4 w-4" />}
-                title="تقسيم إلى أجزاء"
-                description="تقسيم الدرس إلى خطوات صغيرة"
-                checked={preferSplitIntoParts}
-                onChange={setPreferSplitIntoParts}
-              />
-              <PreferenceToggle
-                icon={<Picture className="h-4 w-4" />}
-                title="رسومات توضيحية"
-                description="عناصر بصرية أثناء الشرح"
-                checked={preferGraphics}
-                onChange={setPreferGraphics}
-              />
-            </Card.Content>
-          </Card>
-        ) : null}
       </div>
+      <Card variant="transparent">
+        <Card.Content className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-default-100 text-default-500">
+              <ShieldCheck className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-medium text-foreground">الأمان وكلمة المرور</p>
+              <p className="text-sm text-default-500">
+                قم بتغيير كلمة المرور الخاصة بحسابك للحفاظ على أمانه
+              </p>
+            </div>
+          </div>
+
+          <Button
+            variant="outline"
+            onPress={() => setIsPasswordModalOpen(true)}
+          >
+            تغيير كلمة المرور
+          </Button>
+        </Card.Content>
+      </Card>
+
+      {/* Password modal */}
+      <Modal isOpen={isPasswordModalOpen} onOpenChange={setIsPasswordModalOpen}>
+        <Modal.Backdrop>
+          <Modal.Container>
+            <Modal.Dialog>
+              <Modal.CloseTrigger />
+
+              <Modal.Header>
+                <Modal.Heading>تغيير كلمة المرور</Modal.Heading>
+              </Modal.Header>
+
+              <Modal.Body>
+                <div className="flex flex-col gap-5">
+                  <TextField>
+                    <Label>كلمة المرور الحالية</Label>
+                    <InputGroup>
+                      <InputGroup.Input
+                        type={showCurrentPassword ? "text" : "password"}
+                        value={currentPassword}
+                        onChange={(event) =>
+                          setCurrentPassword(event.target.value)
+                        }
+                        placeholder="أدخل كلمة المرور الحالية"
+                        autoComplete="current-password"
+                      />
+                      <InputGroup.Suffix>
+                        <Button
+                          variant="ghost"
+                          isIconOnly
+                          size="sm"
+                          onPress={() => setShowCurrentPassword((v) => !v)}
+                          aria-label={
+                            showCurrentPassword
+                              ? "إخفاء كلمة المرور"
+                              : "إظهار كلمة المرور"
+                          }
+                        >
+                          {showCurrentPassword ? (
+                            <EyeClosed className="h-4 w-4" />
+                          ) : (
+                            <Eye className="h-4 w-4" />
+                          )}
+                        </Button>
+                      </InputGroup.Suffix>
+                    </InputGroup>
+                  </TextField>
+
+                  <TextField isInvalid={isNewPasswordTooShort}>
+                    <Label>كلمة المرور الجديدة</Label>
+                    <InputGroup>
+                      <InputGroup.Input
+                        type={showNewPassword ? "text" : "password"}
+                        value={newPassword}
+                        onChange={(event) => setNewPassword(event.target.value)}
+                        placeholder="أدخل كلمة المرور الجديدة"
+                        autoComplete="new-password"
+                      />
+                      <InputGroup.Suffix>
+                        <Button
+                          variant="ghost"
+                          isIconOnly
+                          size="sm"
+                          onPress={() => setShowNewPassword((v) => !v)}
+                          aria-label={
+                            showNewPassword
+                              ? "إخفاء كلمة المرور"
+                              : "إظهار كلمة المرور"
+                          }
+                        >
+                          {showNewPassword ? (
+                            <EyeClosed className="h-4 w-4" />
+                          ) : (
+                            <Eye className="h-4 w-4" />
+                          )}
+                        </Button>
+                      </InputGroup.Suffix>
+                    </InputGroup>
+
+                    {newPassword.length > 0 ? (
+                      <div className="flex items-center gap-2 pt-1.5">
+                        <div className="flex flex-1 gap-1">
+                          {[0, 1, 2, 3].map((segment) => (
+                            <span
+                              key={segment}
+                              className={`h-1 flex-1 rounded-full transition-colors ${
+                                segment < passwordStrength.score
+                                  ? passwordStrength.className
+                                  : "bg-default-200"
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-xs text-default-500">
+                          {passwordStrength.label}
+                        </span>
+                      </div>
+                    ) : null}
+
+                    {isNewPasswordTooShort ? (
+                      <FieldError>
+                        كلمة المرور يجب أن تكون 8 أحرف على الأقل
+                      </FieldError>
+                    ) : (
+                      <Description>يجب أن تكون 8 أحرف على الأقل</Description>
+                    )}
+                  </TextField>
+
+                  <TextField isInvalid={isConfirmMismatched}>
+                    <Label>تأكيد كلمة المرور الجديدة</Label>
+                    <InputGroup>
+                      <InputGroup.Input
+                        type={showConfirmPassword ? "text" : "password"}
+                        value={confirmPassword}
+                        onChange={(event) =>
+                          setConfirmPassword(event.target.value)
+                        }
+                        placeholder="أعد إدخال كلمة المرور الجديدة"
+                        autoComplete="new-password"
+                      />
+                      <InputGroup.Suffix>
+                        <Button
+                          variant="ghost"
+                          isIconOnly
+                          size="sm"
+                          onPress={() => setShowConfirmPassword((v) => !v)}
+                          aria-label={
+                            showConfirmPassword
+                              ? "إخفاء كلمة المرور"
+                              : "إظهار كلمة المرور"
+                          }
+                        >
+                          {showConfirmPassword ? (
+                            <EyeClosed className="h-4 w-4" />
+                          ) : (
+                            <Eye className="h-4 w-4" />
+                          )}
+                        </Button>
+                      </InputGroup.Suffix>
+                    </InputGroup>
+
+                    {isConfirmMismatched ? (
+                      <FieldError>كلمتا المرور غير متطابقتين</FieldError>
+                    ) : null}
+                  </TextField>
+                </div>
+              </Modal.Body>
+
+              <Modal.Footer>
+                <Button
+                  variant="secondary"
+                  isDisabled={isChangingPassword}
+                  onPress={() => setIsPasswordModalOpen(false)}
+                >
+                  إلغاء
+                </Button>
+
+                <Button
+                  variant="primary"
+                  isPending={isChangingPassword}
+                  onPress={handleChangePassword}
+                >
+                  {({ isPending }) =>
+                    isPending ? "جاري الحفظ..." : "حفظ كلمة المرور"
+                  }
+                </Button>
+              </Modal.Footer>
+            </Modal.Dialog>
+          </Modal.Container>
+        </Modal.Backdrop>
+      </Modal>
     </div>
-  );
-}
-
-function ScoreSummary({ score, attempts }: { score: number; attempts: number }) {
-  const clamped = Math.max(0, Math.min(100, score));
-  const radius = 26;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (clamped / 100) * circumference;
-
-  return (
-    <div className="flex items-center gap-4 rounded-2xl border border-default-200 px-4 py-3">
-      <div className="relative h-14 w-14 shrink-0">
-        <svg viewBox="0 0 64 64" className="h-14 w-14 -rotate-90">
-          <circle
-            cx="32"
-            cy="32"
-            r={radius}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="6"
-            className="text-default-200"
-          />
-          <circle
-            cx="32"
-            cy="32"
-            r={radius}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="6"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={offset}
-            className="text-primary transition-[stroke-dashoffset] duration-700 ease-out"
-          />
-        </svg>
-        <div className="absolute inset-0 flex items-center justify-center text-xs font-semibold text-foreground">
-          {Math.round(clamped)}%
-        </div>
-      </div>
-
-      <div className="text-sm leading-6">
-        <p className="flex items-center gap-1.5 font-medium text-foreground">
-          <Target className="h-4 w-4 text-primary" />
-          متوسط الدرجات
-        </p>
-        <p className="flex items-center gap-1.5 text-default-500">
-          <BookOpen className="h-4 w-4" />
-          {attempts} محاولة
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function PreferenceToggle({
-  icon,
-  title,
-  description,
-  checked,
-  onChange,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-  checked: boolean;
-  onChange: (value: boolean) => void;
-}) {
-  return (
-    <Switch
-      isSelected={checked}
-      onChange={onChange}
-      className="w-full rounded-xl border border-default-200 px-3 py-2.5 transition-colors data-[selected]:border-primary/40 data-[selected]:bg-primary/5"
-    >
-      <Switch.Content className="w-full flex-row items-center justify-between gap-3">
-        <span className="flex items-center gap-2.5 text-start">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-default-100 text-default-500">
-            {icon}
-          </span>
-          <span>
-            <Label className="text-sm font-medium text-foreground">{title}</Label>
-            <p className="text-xs text-default-500">{description}</p>
-          </span>
-        </span>
-
-        <Switch.Control>
-          <Switch.Thumb />
-        </Switch.Control>
-      </Switch.Content>
-    </Switch>
   );
 }
