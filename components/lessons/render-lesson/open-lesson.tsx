@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, ProgressBar, Link as HeroLink, Button } from "@heroui/react";
+import { Card, ProgressBar, Link as HeroLink } from "@heroui/react";
 import Link from "next/link";
 
 import {
@@ -167,18 +167,15 @@ export function OpenLesson({ data }: { data: LessonData }) {
               "استكشف محتوى الدرس وتابع تقدمك ثم انتقل إلى الاختبار عند الانتهاء."}
           </Card.Description>
 
-          <div className="mt-4">
-            <Button variant="tertiary">
-
+          <div className="mt-5">
             <Link
               href={`/dashboard/lessons/${lesson.id}/ai-search`}
               className={ctaClass}
-              >
+            >
               <Sparkles className="size-4" />
-              اسأل مساعد الذكاء الاصطناعي
+              اسأل الذكاء الاصطناعي عن الدرس
               <ArrowLeft className="size-4" />
             </Link>
-              </Button>
           </div>
         </Card.Header>
 
@@ -224,16 +221,23 @@ export function OpenLesson({ data }: { data: LessonData }) {
         </div>
       </Card>
 
+      <LearningGuide
+        hasContent={Boolean(recommendedContent)}
+        isPassed={isPassed}
+        lessonQuiz={lessonQuiz}
+        progressValue={progressValue}
+      />
       {/* ==========================================
           Main Lesson Content
       ========================================== */}
 
-      <section className="space-y-5">
+      <section id="lesson-content" className="scroll-mt-6 space-y-5">
         <div>
           <h2 className="text-xl font-bold">محتوى الدرس</h2>
 
           <p className="mt-1 text-sm leading-7 text-default-500">
-            هذا هو المحتوى المقترح لك بناءً على تقدمك ونتائج محاولاتك السابقة.
+            هذا هو المحتوى المقترح لك بناءً على
+            تقدمك ونتائج محاولاتك السابقة.
           </p>
         </div>
 
@@ -286,7 +290,8 @@ export function OpenLesson({ data }: { data: LessonData }) {
             </h3>
 
             <p className="mt-2 max-w-md text-sm leading-7 text-default-500">
-              لم يتم إنشاء محتوى لهذا الدرس حتى الآن.
+              لم يتم إنشاء محتوى لهذا الدرس حتى
+              الآن.
             </p>
           </div>
         )}
@@ -302,7 +307,8 @@ export function OpenLesson({ data }: { data: LessonData }) {
             <Card.Title>مصادر إضافية</Card.Title>
 
             <Card.Description>
-              مصادر يمكنك الرجوع إليها للتوسع في موضوع الدرس.
+              مصادر يمكنك الرجوع إليها للتوسع في
+              موضوع الدرس.
             </Card.Description>
           </Card.Header>
 
@@ -337,7 +343,10 @@ export function OpenLesson({ data }: { data: LessonData }) {
           Quiz
       ========================================== */}
 
-      <Card className="border-primary/20 bg-primary/5">
+      <Card
+        id="lesson-quiz"
+        className="scroll-mt-6 border-primary/20 bg-primary/5 shadow-sm"
+      >
         <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
@@ -345,7 +354,9 @@ export function OpenLesson({ data }: { data: LessonData }) {
             </span>
 
             <div>
-              <h2 className="font-bold">جاهز لاختبار الدرس؟</h2>
+              <h2 className="font-bold">
+                جاهز لاختبار الدرس؟
+              </h2>
 
               <p className="mt-1 max-w-2xl text-sm leading-7 text-default-500">
                 {lessonQuiz
@@ -391,7 +402,9 @@ export function OpenLesson({ data }: { data: LessonData }) {
               href={`/dashboard/quizzes/${lessonQuiz.id}`}
               className={ctaClass}
             >
-              {latestAttempt ? "المحاولة التالية" : "ابدأ الاختبار"}
+              {latestAttempt
+                ? "المحاولة التالية"
+                : "ابدأ الاختبار"}
 
               <ArrowLeft className="size-4" />
             </Link>
@@ -403,7 +416,7 @@ export function OpenLesson({ data }: { data: LessonData }) {
           Previous / Next
       ========================================== */}
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 border-t border-default-100 pt-2 sm:grid-cols-2">
         {navigation.previous && (
           <Link
             href={`/dashboard/lessons/${navigation.previous.id}`}
@@ -480,7 +493,95 @@ function getAttemptStatus(score: number, passingScore: number): AttemptStatus {
 
   return {
     passed,
-    label: passed ? "تم اجتياز الاختبار" : "لم يتم اجتياز الاختبار",
+    label: passed
+      ? "تم اجتياز الاختبار"
+      : "لم يتم اجتياز الاختبار",
     textClass: passed ? "text-success" : "text-danger",
   };
+}
+type LearningGuideProps = {
+  hasContent: boolean;
+  isPassed: boolean;
+  lessonQuiz: LessonData["exams"][number] | undefined;
+  progressValue: number;
+};
+
+function LearningGuide({
+  hasContent,
+  isPassed,
+  lessonQuiz,
+  progressValue,
+}: LearningGuideProps) {
+  const steps = [
+    {
+      title: "استعرض المحتوى",
+      detail: hasContent
+        ? "استعرض المحتوى المقترح للدرس."
+        : "لا يوجد محتوى لهذا الدرس حتى الآن.",
+      complete: progressValue > 0,
+      href: "#lesson-content",
+    },
+    {
+      title: "اختبر نفسك",
+      detail: lessonQuiz
+        ? "ابدأ الاختبار بعد استعراض المحتوى."
+        : "لا يوجد اختبار لهذا الدرس حتى الآن.",
+      complete: isPassed,
+      href: "#lesson-quiz",
+    },
+  ];
+
+  return (
+    <section
+      aria-label="Lesson learning guide"
+      className="rounded-3xl border border-default-200 bg-content1 p-4 shadow-sm sm:p-5"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-bold text-foreground">
+            مسارك التعليمي
+          </p>
+          <p className="mt-1 text-xs leading-6 text-default-500">
+            اتبع هذا المسار التعليمي لإكمال الدرس بنجاح.
+          </p>
+        </div>
+        <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+          {isPassed ? "Lesson completed" : `${progressValue}% التقدم`}
+        </span>
+      </div>
+
+      <ol className="mt-4 grid gap-4 md:grid-cols-2">
+        {steps.map((step, index) => (
+          <li key={step.title} className="relative">
+            <Link
+              href={step.href}
+              className={`group flex h-full gap-3 rounded-2xl border p-3.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                step.complete
+                  ? "border-success/25 bg-success/5 hover:bg-success/10"
+                  : "border-default-200 hover:border-primary/40 hover:bg-primary/5"
+              }`}
+            >
+              <span
+                className={`flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                  step.complete
+                    ? "bg-success text-success-foreground"
+                    : "bg-primary/10 text-primary"
+                }`}
+              >
+                {step.complete ? <CircleCheck className="size-4" /> : index + 1}
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-bold text-foreground">
+                  {step.title}
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-default-500">
+                  {step.detail}
+                </span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
 }

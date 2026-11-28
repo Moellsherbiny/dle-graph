@@ -1,25 +1,24 @@
 "use client";
 
+import CardsInfographic from "./cards-infographic";
+import ComparisonInfographic from "./comparison-infographic";
+import DiagramInfographic from "./diagram-infographic";
 import HierarchyInfographic from "./hierarchy-infographic";
 import OverviewInfographic from "./overview-infographic";
-import StepsInfographic from "./steps-infographic";
 import ProcessInfographic from "./process-infographic";
-import CardsInfographic from "./cards-infographic";
-import DiagramInfographic from "./diagram-infographic";
-import ComparisonInfographic from "./comparison-infographic";
+import StepsInfographic from "./steps-infographic";
 
-/* ============================================================
-Types
-============================================================ */
+export const INFOGRAPHIC_STYLES = [
+  "HierarchyInfographic",
+  "OverviewInfographic",
+  "StepsInfographic",
+  "ProcessInfographic",
+  "CardsInfographic",
+  "DiagramInfographic",
+  "ComparisonInfographic",
+] as const;
 
-type InfographicStyle =
-  | "HierarchyInfographic"
-  | "OverviewInfographic"
-  | "StepsInfographic"
-  | "ProcessInfographic"
-  | "CardsInfographic"
-  | "DiagramInfographic"
-  | "ComparisonInfographic";
+export type InfographicStyle = (typeof INFOGRAPHIC_STYLES)[number];
 
 type InfographicData = {
   intro?: string;
@@ -33,75 +32,48 @@ type InfographicRendererProps = {
   data: unknown;
 };
 
-/* ============================================================
-Renderer
-============================================================ */
+export function isInfographicStyle(value: unknown): value is InfographicStyle {
+  return (
+    typeof value === "string" &&
+    INFOGRAPHIC_STYLES.includes(value as InfographicStyle)
+  );
+}
 
 export default function InfographicRenderer({
   data,
 }: InfographicRendererProps) {
-  /*
-
-* Validate the incoming data before rendering.
-  */
   if (!data || typeof data !== "object") {
-    return <InvalidInfographic message="لا يوجد محتوى إنفوجرافيك متاح." />;
+    return (
+      <InvalidInfographic message="No infographic content is available." />
+    );
   }
 
   const infographic = data as InfographicData;
+  const style = infographic.style;
 
-  /*
-
-* The AI-generated JSON must contain a `style`
-* property that determines which infographic
-* component should be rendered.
-  */
-  if (!infographic.style) {
-    return <InvalidInfographic message="نوع الإنفوجرافيك غير محدد." />;
+  if (!isInfographicStyle(style)) {
+    return (
+      <InvalidInfographic message="The infographic type is not specified." />
+    );
   }
 
-  /*
-
-* Make sure the required common fields exist.
-*
-* We intentionally do not block rendering if
-* optional fields are missing because each
-* infographic component can handle its own data.
-  */
-  switch (infographic.style) {
+  switch (style) {
     case "HierarchyInfographic":
       return <HierarchyInfographic data={infographic as any} />;
-
     case "OverviewInfographic":
       return <OverviewInfographic data={infographic as any} />;
-
     case "StepsInfographic":
       return <StepsInfographic data={infographic as any} />;
-
     case "ProcessInfographic":
       return <ProcessInfographic data={infographic as any} />;
-
     case "CardsInfographic":
       return <CardsInfographic data={infographic as any} />;
-
     case "DiagramInfographic":
       return <DiagramInfographic data={infographic as any} />;
-
     case "ComparisonInfographic":
       return <ComparisonInfographic data={infographic as any} />;
-
-    default:
-      return (
-        <InvalidInfographic
-          message={`نوع الإنفوجرافيك "${String(infographic.style)}" غير مدعوم.`}
-        />
-      );
   }
 }
-
-/* ============================================================
-Invalid State 
-============================================================ */
 
 function InvalidInfographic({ message }: { message: string }) {
   return (
@@ -109,16 +81,10 @@ function InvalidInfographic({ message }: { message: string }) {
       dir="rtl"
       className="flex min-h-40 items-center justify-center rounded-2xl border border-dashed border-default-300 bg-default-50 px-6 py-10 text-center"
     >
-      {" "}
       <div>
-        {" "}
-        <p className="text-sm font-semibold text-default-600">{message} </p>
+        <p className="text-sm font-semibold text-default-600">{message}</p>
         <p className="mt-2 text-xs leading-6 text-default-400">
-          تأكد من أن بيانات الإنفوجرافيك تحتوي على
-          <code className="mx-1 rounded bg-default-100 px-1.5 py-0.5">
-            style
-          </code>
-          صحيح.
+          تأكد من أن بيانات المحتوى البصري تتضمن نوع عرض مدعوم.
         </p>
       </div>
     </div>

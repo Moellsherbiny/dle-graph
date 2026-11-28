@@ -1,20 +1,12 @@
 import type { LessonContentVariant } from "@/types/lessons";
 
-import InfographicRenderer from "../infographics/infographic-renderer";
+import { InfographicExperience } from "../infographics/infographic-experience";
 import { InteractiveVariantData } from "./interactive-variant-data";
 import { VideoVariantData } from "./video-varient";
 
-export function VariantData({
-  variant,
-}: {
-  variant: LessonContentVariant;
-}) {
+export function VariantData({ variant }: { variant: LessonContentVariant }) {
   if (variant.type === "INFOGRAPHIC") {
-    return (
-      <div className="w-full">
-        <InfographicRenderer data={variant.data} />
-      </div>
-    );
+    return <InfographicExperience data={variant.data} />;
   }
 
   if (variant.type === "VIDEO") {
@@ -25,7 +17,7 @@ export function VariantData({
     if (!variant.interactiveType) {
       return (
         <p className="text-sm text-danger">
-          نوع النشاط التفاعلي غير محدد.
+          The interactive activity type is not specified.
         </p>
       );
     }
@@ -40,7 +32,7 @@ export function VariantData({
 
   return (
     <p className="text-sm text-default-400">
-      لا يوجد محتوى متاح لهذا الإصدار.
+      No content is available for this variant.
     </p>
   );
 }
