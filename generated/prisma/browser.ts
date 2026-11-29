@@ -122,3 +122,28 @@ export type ExternalResource = Prisma.ExternalResourceModel
  * 
  */
 export type DocumentChunk = Prisma.DocumentChunkModel
+/**
+ * Model GeneralExam
+ * 
+ */
+export type GeneralExam = Prisma.GeneralExamModel
+/**
+ * Model GeneralExamQuestion
+ * 
+ */
+export type GeneralExamQuestion = Prisma.GeneralExamQuestionModel
+/**
+ * Model GeneralExamQuestionOption
+ * 
+ */
+export type GeneralExamQuestionOption = Prisma.GeneralExamQuestionOptionModel
+/**
+ * Model GeneralExamAnswer
+ * 
+ */
+export type GeneralExamAnswer = Prisma.GeneralExamAnswerModel
+/**
+ * Model GeneralExamAttempt
+ * 
+ */
+export type GeneralExamAttempt = Prisma.GeneralExamAttemptModel

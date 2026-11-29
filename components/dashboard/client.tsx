@@ -13,6 +13,11 @@ import {
 import { Button, Avatar } from "@heroui/react";
 import { OverviewDashboard } from "@/components/dashboard/overview-dash";
 import { CurrentLearningCard } from "./current-learning-card";
+import {
+  AssessmentProgress,
+  type AssessmentAttempt,
+} from "./assessment-progress";
+
 type DashboardClientProps = {
   user: {
     id: string;
@@ -58,6 +63,8 @@ type DashboardClientProps = {
       courseId: string | null;
     };
   } | null;
+  preAttempt: AssessmentAttempt | null;
+  postAttempt: AssessmentAttempt | null;
 };
 
 function getFirstName(name: string | null) {
@@ -82,6 +89,8 @@ export default function DashboardClient({
   course,
   stats,
   latestAttempt,
+  preAttempt,
+  postAttempt,
 }: DashboardClientProps) {
   const firstName = getFirstName(user.name);
 
@@ -168,14 +177,16 @@ export default function DashboardClient({
 
         <OverviewDashboard
           icon={<BookOpen className="size-5" />}
-          title="متوسط الأداء"
-          description="متوسط نتائج الاختبارات التي أكملتها"
+          title="متوسط نتائج اختبارات الدروس"
+          description="متوسط درجاتك في اختبارات كل درس، دون احتساب الاختبار القبلي أو البعدي."
           value={`${stats.averageScore}%`}
           valueLabel={
-            latestAttempt ? "متوسط نتائج الاختبارات" : "لم تبدأ الاختبارات بعد"
+            latestAttempt
+              ? "متوسط اختبارات الدروس المكتملة"
+              : "لم تبدأ اختبارات الدروس بعد"
           }
-          linkLabel="عرض النتائج"
-          href="/dashboard/student/results"
+          linkLabel="عرض نتائج اختبارات الدروس"
+          href="/dashboard/results"
         />
 
         <OverviewDashboard
@@ -190,6 +201,7 @@ export default function DashboardClient({
       {/* =====================================================
           Learning + Latest Result
       ====================================================== */}
+      <AssessmentProgress preAttempt={preAttempt} postAttempt={postAttempt} />
 
       <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         {/* Learning Path */}

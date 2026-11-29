@@ -1,44 +1,67 @@
+
 @import "tailwindcss";
 @import "@heroui/styles";
-@custom-variant dark (&:is(.dark *)); /* ========================================================= DLE GRAPH-AI DESIGN SYSTEM Modern AI Education Navy + Violet + Cyan ========================================================= */
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================
+   DLE GRAPH-AI DESIGN SYSTEM
+   Periwinkle Blue + Violet + Cyan
+========================================================= */
+
 @theme {
-  /* ------------------------------------------------------- Typography ------------------------------------------------------- */
+  /* Typography */
   --font-sans: "Cairo", "IBM Plex Sans Arabic", sans-serif;
-  --font-mono:
-    "JetBrains Mono", "Fira Code", monospace; /* ------------------------------------------------------- Brand Colors ------------------------------------------------------- */ /* Navy — Main Brand */
-  --color-brand-50: #f5f7fb;
-  --color-brand-100: #e9edf5;
-  --color-brand-200: #d6ddea;
-  --color-brand-300: #b5c0d3;
-  --color-brand-400: #8d9bb5;
-  --color-brand-500: #65738f;
-  --color-brand-600: #4b5872;
-  --color-brand-700: #3b465d;
-  --color-brand-800: #293348;
-  --color-brand-900: #1b2436;
-  --color-brand-950: #0f172a; /* Violet — AI */
-  --color-ai-50: #faf7ff;
-  --color-ai-100: #f2eaff;
-  --color-ai-200: #e7d7ff;
-  --color-ai-300: #d4b5ff;
-  --color-ai-400: #b982ff;
-  --color-ai-500: #9855f7;
-  --color-ai-600: #8237df;
-  --color-ai-700: #6d28b9;
-  --color-ai-800: #592198;
-  --color-ai-900: #491c7d;
-  --color-ai-950: #2b0d4d; /* Cyan — Technology */
-  --color-tech-50: #f0fcff;
-  --color-tech-100: #dff8ff;
-  --color-tech-200: #baf0ff;
-  --color-tech-300: #7de3fa;
-  --color-tech-400: #36cee9;
-  --color-tech-500: #14b8d4;
-  --color-tech-600: #0898b5;
-  --color-tech-700: #087b94;
-  --color-tech-800: #0a6478;
-  --color-tech-900: #0b5364;
-  --color-tech-950: #063544; /* ------------------------------------------------------- Semantic Colors ------------------------------------------------------- */ /* Success */
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Primary — Periwinkle Blue */
+  --color-primary: #6366f1;
+  --color-primary-foreground: #ffffff;
+
+  /* Secondary */
+  --color-secondary: #eef2ff;
+  --color-secondary-foreground: #4338ca;
+
+  /* Brand — Periwinkle Blue */
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+  --color-brand-950: #1e1b4b;
+
+  /* Violet — AI */
+  --color-ai-50: #faf5ff;
+  --color-ai-100: #f3e8ff;
+  --color-ai-200: #e9d5ff;
+  --color-ai-300: #d8b4fe;
+  --color-ai-400: #c084fc;
+  --color-ai-500: #a855f7;
+  --color-ai-600: #9333ea;
+  --color-ai-700: #7e22ce;
+  --color-ai-800: #6b21a8;
+  --color-ai-900: #581c87;
+  --color-ai-950: #3b0764;
+
+  /* Cyan — Technology */
+  --color-tech-50: #ecfeff;
+  --color-tech-100: #cffafe;
+  --color-tech-200: #a5f3fc;
+  --color-tech-300: #67e8f9;
+  --color-tech-400: #22d3ee;
+  --color-tech-500: #06b6d4;
+  --color-tech-600: #0891b2;
+  --color-tech-700: #0e7490;
+  --color-tech-800: #155e75;
+  --color-tech-900: #164e63;
+  --color-tech-950: #083344;
+
+  /* Success */
   --color-success-50: #f0fdf7;
   --color-success-100: #dcfce9;
   --color-success-200: #bbf7d4;
@@ -49,7 +72,9 @@
   --color-success-700: #15803d;
   --color-success-800: #166534;
   --color-success-900: #14532d;
-  --color-success-950: #052e16; /* Warning */
+  --color-success-950: #052e16;
+
+  /* Warning */
   --color-warning-50: #fffbeb;
   --color-warning-100: #fef3c7;
   --color-warning-200: #fde68a;
@@ -60,7 +85,9 @@
   --color-warning-700: #b45309;
   --color-warning-800: #92400e;
   --color-warning-900: #78350f;
-  --color-warning-950: #451a03; /* Danger */
+  --color-warning-950: #451a03;
+
+  /* Danger */
   --color-danger-50: #fff5f6;
   --color-danger-100: #ffe4e6;
   --color-danger-200: #fecdd3;
@@ -71,7 +98,9 @@
   --color-danger-700: #be123c;
   --color-danger-800: #9f1239;
   --color-danger-900: #881337;
-  --color-danger-950: #4c0519; /* Info */
+  --color-danger-950: #4c0519;
+
+  /* Info */
   --color-info-50: #eff8ff;
   --color-info-100: #dbeefe;
   --color-info-200: #bfdbfe;
@@ -82,49 +111,71 @@
   --color-info-700: #1d4ed8;
   --color-info-800: #1e40af;
   --color-info-900: #1e3a8a;
-  --color-info-950: #172554; /* ------------------------------------------------------- Surfaces ------------------------------------------------------- */
+  --color-info-950: #172554;
+
+  /* Surfaces */
   --color-background: #f8fafc;
   --color-surface: #ffffff;
-  --color-surface-soft: #f4f6fa;
-  --color-surface-muted: #eef1f6; /* ------------------------------------------------------- Text ------------------------------------------------------- */
-  --color-foreground: #111827;
-  --color-text-primary: #111827;
-  --color-text-secondary: #64748b;
-  --color-text-muted: #94a3b8; /* ------------------------------------------------------- Borders ------------------------------------------------------- */
+  --color-surface-soft: #f1f5f9;
+  --color-surface-muted: #e2e8f0;
+
+  /* Text */
+  --color-foreground: #0f172a;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+
+  /* Borders */
   --color-border: #e2e8f0;
-  --color-border-soft: #edf0f5; /* ------------------------------------------------------- Radius ------------------------------------------------------- */
+  --color-border-soft: #f1f5f9;
+
+  /* Radius */
   --radius-xs: 0.375rem;
   --radius-sm: 0.5rem;
   --radius-md: 0.625rem;
   --radius-lg: 0.875rem;
   --radius-xl: 1.125rem;
-  --radius-2xl: 1.5rem; /* ------------------------------------------------------- Shadows ------------------------------------------------------- */
+  --radius-2xl: 1.5rem;
+
+  /* Shadows */
   --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.03);
-  --shadow-sm: 0 1px 3px rgb(15 23 42 / 0.04), 0 1px 2px rgb(15 23 42 / 0.02);
-  --shadow-md: 0 4px 12px rgb(15 23 42 / 0.05), 0 1px 3px rgb(15 23 42 / 0.03);
-  --shadow-lg: 0 12px 32px rgb(15 23 42 / 0.07); /* ------------------------------------------------------- Brand Gradients ------------------------------------------------------- */
+  --shadow-sm: 0 1px 3px rgb(15 23 42 / 0.04),
+    0 1px 2px rgb(15 23 42 / 0.02);
+  --shadow-md: 0 4px 12px rgb(15 23 42 / 0.05),
+    0 1px 3px rgb(15 23 42 / 0.03);
+  --shadow-lg: 0 12px 32px rgb(15 23 42 / 0.07);
+
+  /* Gradients */
   --background-image-brand-gradient: linear-gradient(
     135deg,
-    #111827 0%,
-    #1e293b 55%,
-    #312e81 100%
+    #4338ca 0%,
+    #6366f1 55%,
+    #818cf8 100%
   );
+
   --background-image-ai-gradient: linear-gradient(
     135deg,
-    #6d28d9 0%,
-    #8b5cf6 50%,
+    #7e22ce 0%,
+    #9333ea 50%,
     #06b6d4 100%
   );
+
   --background-image-tech-gradient: linear-gradient(
     135deg,
     #0f172a 0%,
     #164e63 55%,
     #0891b2 100%
   );
-} /* ========================================================= GLOBAL ========================================================= */
+}
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
 html {
   scroll-behavior: smooth;
 }
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);
@@ -132,71 +183,116 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-} /* ========================================================= SELECTION ========================================================= */
+}
+
+/* =========================================================
+   SELECTION
+========================================================= */
+
 ::selection {
-  background: rgb(124 58 237 / 0.15);
-  color: #4c1d95;
-} /* ========================================================= FOCUS ========================================================= */
+  background: rgb(99 102 241 / 0.2);
+  color: #312e81;
+}
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
 :focus-visible {
-  outline: 2px solid #8b5cf6;
+  outline: 2px solid #6366f1;
   outline-offset: 2px;
-} /* ========================================================= SCROLLBAR ========================================================= */
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
-} /* ========================================================= PAGE TRANSITION ========================================================= */
+}
+
+/* =========================================================
+   PAGE TRANSITION
+========================================================= */
+
 @keyframes page-enter {
   from {
     opacity: 0;
     transform: translateY(5px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
 .page-transition {
   animation: page-enter 280ms ease-out;
-} /* ========================================================= DLE GRAPH-AI COMPONENT TOKENS ========================================================= */ /* Standard Card */
+}
+
+/* =========================================================
+   DLE COMPONENT TOKENS
+========================================================= */
+
+/* Standard Card */
 .dle-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border-soft);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
-} /* Interactive Card */
+}
+
+/* Interactive Card */
 .dle-card-hover {
   transition:
     transform 180ms ease,
     border-color 180ms ease,
     box-shadow 180ms ease;
 }
+
 .dle-card-hover:hover {
   transform: translateY(-2px);
-  border-color: #d8ddea;
+  border-color: #c7d2fe;
   box-shadow: var(--shadow-md);
-} /* Main Brand Surface */
+}
+
+/* Main Brand Surface */
 .dle-brand {
-  background: linear-gradient(135deg, #111827 0%, #1e293b 55%, #312e81 100%);
-  color: white;
-} /* AI Surface */
+  background: linear-gradient(
+    135deg,
+    #4338ca 0%,
+    #6366f1 55%,
+    #818cf8 100%
+  );
+  color: #ffffff;
+}
+
+/* AI Surface */
 .dle-ai {
   background: linear-gradient(
     135deg,
-    rgb(124 58 237 / 0.08),
+    rgb(147 51 234 / 0.08),
     rgb(6 182 212 / 0.06)
   );
-  border: 1px solid rgb(139 92 246 / 0.16);
-} /* Technology Surface */
+  border: 1px solid rgb(147 51 234 / 0.16);
+}
+
+/* Technology Surface */
 .dle-tech {
   background: linear-gradient(
     135deg,
@@ -204,52 +300,84 @@ body {
     rgb(14 116 144 / 0.04)
   );
   border: 1px solid rgb(8 145 178 / 0.14);
-} /* Soft Section */
+}
+
+/* Soft Section */
 .dle-section {
   background: var(--color-surface-soft);
   border: 1px solid var(--color-border-soft);
-} /* ========================================================= DARK MODE ========================================================= */
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
 .dark {
+  --color-primary: #818cf8;
+  --color-primary-foreground: #1e1b4b;
+
+  --color-secondary: #25234a;
+  --color-secondary-foreground: #c7d2fe;
+
   --color-background: #090d16;
   --color-surface: #0f1724;
   --color-surface-soft: #121b2a;
-  --color-surface-muted: #172235;
+  --color-surface-muted: #1e293b;
+
   --color-foreground: #f8fafc;
   --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
+  --color-text-secondary: #cbd5e1;
   --color-text-muted: #64748b;
-  --color-border: #1e293b;
-  --color-border-soft: #182235;
+
+  --color-border: #293548;
+  --color-border-soft: #1e293b;
+
   --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.2);
   --shadow-sm: 0 2px 6px rgb(0 0 0 / 0.2);
   --shadow-md: 0 8px 20px rgb(0 0 0 / 0.25);
   --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.3);
 }
+
 .dark body {
   background: var(--color-background);
   color: var(--color-foreground);
 }
+
+.dark ::selection {
+  background: rgb(129 140 248 / 0.25);
+  color: #f8fafc;
+}
+
+.dark :focus-visible {
+  outline-color: #818cf8;
+}
+
 .dark ::-webkit-scrollbar-thumb {
   background: #334155;
 }
+
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #475569;
 }
+
 .dark .dle-card {
   background: var(--color-surface);
   border-color: var(--color-border);
 }
+
 .dark .dle-card-hover:hover {
-  border-color: #334155;
+  border-color: #6366f1;
 }
+
 .dark .dle-ai {
   background: linear-gradient(
     135deg,
-    rgb(124 58 237 / 0.14),
+    rgb(147 51 234 / 0.14),
     rgb(6 182 212 / 0.08)
   );
-  border-color: rgb(139 92 246 / 0.22);
+  border-color: rgb(147 51 234 / 0.22);
 }
+
 .dark .dle-tech {
   background: linear-gradient(
     135deg,

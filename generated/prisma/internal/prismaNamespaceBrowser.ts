@@ -71,7 +71,12 @@ export const ModelName = {
   ConversationParticipant: 'ConversationParticipant',
   Message: 'Message',
   ExternalResource: 'ExternalResource',
-  DocumentChunk: 'DocumentChunk'
+  DocumentChunk: 'DocumentChunk',
+  GeneralExam: 'GeneralExam',
+  GeneralExamQuestion: 'GeneralExamQuestion',
+  GeneralExamQuestionOption: 'GeneralExamQuestionOption',
+  GeneralExamAnswer: 'GeneralExamAnswer',
+  GeneralExamAttempt: 'GeneralExamAttempt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -351,6 +356,64 @@ export const DocumentChunkScalarFieldEnum = {
 } as const
 
 export type DocumentChunkScalarFieldEnum = (typeof DocumentChunkScalarFieldEnum)[keyof typeof DocumentChunkScalarFieldEnum]
+
+
+export const GeneralExamScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  type: 'type',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GeneralExamScalarFieldEnum = (typeof GeneralExamScalarFieldEnum)[keyof typeof GeneralExamScalarFieldEnum]
+
+
+export const GeneralExamQuestionScalarFieldEnum = {
+  id: 'id',
+  generalExamId: 'generalExamId',
+  text: 'text',
+  difficulty: 'difficulty',
+  createdAt: 'createdAt'
+} as const
+
+export type GeneralExamQuestionScalarFieldEnum = (typeof GeneralExamQuestionScalarFieldEnum)[keyof typeof GeneralExamQuestionScalarFieldEnum]
+
+
+export const GeneralExamQuestionOptionScalarFieldEnum = {
+  id: 'id',
+  questionId: 'questionId',
+  text: 'text',
+  isCorrect: 'isCorrect'
+} as const
+
+export type GeneralExamQuestionOptionScalarFieldEnum = (typeof GeneralExamQuestionOptionScalarFieldEnum)[keyof typeof GeneralExamQuestionOptionScalarFieldEnum]
+
+
+export const GeneralExamAnswerScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  questionId: 'questionId',
+  studentId: 'studentId',
+  optionId: 'optionId',
+  isCorrect: 'isCorrect',
+  createdAt: 'createdAt'
+} as const
+
+export type GeneralExamAnswerScalarFieldEnum = (typeof GeneralExamAnswerScalarFieldEnum)[keyof typeof GeneralExamAnswerScalarFieldEnum]
+
+
+export const GeneralExamAttemptScalarFieldEnum = {
+  id: 'id',
+  generalExamId: 'generalExamId',
+  studentId: 'studentId',
+  score: 'score',
+  totalScore: 'totalScore',
+  startedAt: 'startedAt',
+  submittedAt: 'submittedAt'
+} as const
+
+export type GeneralExamAttemptScalarFieldEnum = (typeof GeneralExamAttemptScalarFieldEnum)[keyof typeof GeneralExamAttemptScalarFieldEnum]
 
 
 export const SortOrder = {

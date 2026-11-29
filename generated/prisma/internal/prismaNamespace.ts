@@ -417,7 +417,12 @@ export const ModelName = {
   ConversationParticipant: 'ConversationParticipant',
   Message: 'Message',
   ExternalResource: 'ExternalResource',
-  DocumentChunk: 'DocumentChunk'
+  DocumentChunk: 'DocumentChunk',
+  GeneralExam: 'GeneralExam',
+  GeneralExamQuestion: 'GeneralExamQuestion',
+  GeneralExamQuestionOption: 'GeneralExamQuestionOption',
+  GeneralExamAnswer: 'GeneralExamAnswer',
+  GeneralExamAttempt: 'GeneralExamAttempt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -433,7 +438,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "account" | "session" | "otpVerification" | "studentProfile" | "course" | "enrollment" | "lesson" | "lessonContent" | "question" | "questionOption" | "exam" | "examAttempt" | "answer" | "answerOption" | "lessonProgress" | "conversation" | "conversationParticipant" | "message" | "externalResource" | "documentChunk"
+    modelProps: "user" | "account" | "session" | "otpVerification" | "studentProfile" | "course" | "enrollment" | "lesson" | "lessonContent" | "question" | "questionOption" | "exam" | "examAttempt" | "answer" | "answerOption" | "lessonProgress" | "conversation" | "conversationParticipant" | "message" | "externalResource" | "documentChunk" | "generalExam" | "generalExamQuestion" | "generalExamQuestionOption" | "generalExamAnswer" | "generalExamAttempt"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1975,6 +1980,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    GeneralExam: {
+      payload: Prisma.$GeneralExamPayload<ExtArgs>
+      fields: Prisma.GeneralExamFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GeneralExamFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GeneralExamFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload>
+        }
+        findFirst: {
+          args: Prisma.GeneralExamFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GeneralExamFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload>
+        }
+        findMany: {
+          args: Prisma.GeneralExamFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload>[]
+        }
+        create: {
+          args: Prisma.GeneralExamCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload>
+        }
+        createMany: {
+          args: Prisma.GeneralExamCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GeneralExamCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload>[]
+        }
+        delete: {
+          args: Prisma.GeneralExamDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload>
+        }
+        update: {
+          args: Prisma.GeneralExamUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload>
+        }
+        deleteMany: {
+          args: Prisma.GeneralExamDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GeneralExamUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GeneralExamUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload>[]
+        }
+        upsert: {
+          args: Prisma.GeneralExamUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamPayload>
+        }
+        aggregate: {
+          args: Prisma.GeneralExamAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGeneralExam>
+        }
+        groupBy: {
+          args: Prisma.GeneralExamGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeneralExamGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GeneralExamCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeneralExamCountAggregateOutputType> | number
+        }
+      }
+    }
+    GeneralExamQuestion: {
+      payload: Prisma.$GeneralExamQuestionPayload<ExtArgs>
+      fields: Prisma.GeneralExamQuestionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GeneralExamQuestionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GeneralExamQuestionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload>
+        }
+        findFirst: {
+          args: Prisma.GeneralExamQuestionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GeneralExamQuestionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload>
+        }
+        findMany: {
+          args: Prisma.GeneralExamQuestionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload>[]
+        }
+        create: {
+          args: Prisma.GeneralExamQuestionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload>
+        }
+        createMany: {
+          args: Prisma.GeneralExamQuestionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GeneralExamQuestionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload>[]
+        }
+        delete: {
+          args: Prisma.GeneralExamQuestionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload>
+        }
+        update: {
+          args: Prisma.GeneralExamQuestionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload>
+        }
+        deleteMany: {
+          args: Prisma.GeneralExamQuestionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GeneralExamQuestionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GeneralExamQuestionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload>[]
+        }
+        upsert: {
+          args: Prisma.GeneralExamQuestionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionPayload>
+        }
+        aggregate: {
+          args: Prisma.GeneralExamQuestionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGeneralExamQuestion>
+        }
+        groupBy: {
+          args: Prisma.GeneralExamQuestionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeneralExamQuestionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GeneralExamQuestionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeneralExamQuestionCountAggregateOutputType> | number
+        }
+      }
+    }
+    GeneralExamQuestionOption: {
+      payload: Prisma.$GeneralExamQuestionOptionPayload<ExtArgs>
+      fields: Prisma.GeneralExamQuestionOptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GeneralExamQuestionOptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GeneralExamQuestionOptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload>
+        }
+        findFirst: {
+          args: Prisma.GeneralExamQuestionOptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GeneralExamQuestionOptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload>
+        }
+        findMany: {
+          args: Prisma.GeneralExamQuestionOptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload>[]
+        }
+        create: {
+          args: Prisma.GeneralExamQuestionOptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload>
+        }
+        createMany: {
+          args: Prisma.GeneralExamQuestionOptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GeneralExamQuestionOptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload>[]
+        }
+        delete: {
+          args: Prisma.GeneralExamQuestionOptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload>
+        }
+        update: {
+          args: Prisma.GeneralExamQuestionOptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.GeneralExamQuestionOptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GeneralExamQuestionOptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GeneralExamQuestionOptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.GeneralExamQuestionOptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamQuestionOptionPayload>
+        }
+        aggregate: {
+          args: Prisma.GeneralExamQuestionOptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGeneralExamQuestionOption>
+        }
+        groupBy: {
+          args: Prisma.GeneralExamQuestionOptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeneralExamQuestionOptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GeneralExamQuestionOptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeneralExamQuestionOptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    GeneralExamAnswer: {
+      payload: Prisma.$GeneralExamAnswerPayload<ExtArgs>
+      fields: Prisma.GeneralExamAnswerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GeneralExamAnswerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GeneralExamAnswerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload>
+        }
+        findFirst: {
+          args: Prisma.GeneralExamAnswerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GeneralExamAnswerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload>
+        }
+        findMany: {
+          args: Prisma.GeneralExamAnswerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload>[]
+        }
+        create: {
+          args: Prisma.GeneralExamAnswerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload>
+        }
+        createMany: {
+          args: Prisma.GeneralExamAnswerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GeneralExamAnswerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload>[]
+        }
+        delete: {
+          args: Prisma.GeneralExamAnswerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload>
+        }
+        update: {
+          args: Prisma.GeneralExamAnswerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload>
+        }
+        deleteMany: {
+          args: Prisma.GeneralExamAnswerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GeneralExamAnswerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GeneralExamAnswerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload>[]
+        }
+        upsert: {
+          args: Prisma.GeneralExamAnswerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAnswerPayload>
+        }
+        aggregate: {
+          args: Prisma.GeneralExamAnswerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGeneralExamAnswer>
+        }
+        groupBy: {
+          args: Prisma.GeneralExamAnswerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeneralExamAnswerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GeneralExamAnswerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeneralExamAnswerCountAggregateOutputType> | number
+        }
+      }
+    }
+    GeneralExamAttempt: {
+      payload: Prisma.$GeneralExamAttemptPayload<ExtArgs>
+      fields: Prisma.GeneralExamAttemptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.GeneralExamAttemptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.GeneralExamAttemptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload>
+        }
+        findFirst: {
+          args: Prisma.GeneralExamAttemptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.GeneralExamAttemptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload>
+        }
+        findMany: {
+          args: Prisma.GeneralExamAttemptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload>[]
+        }
+        create: {
+          args: Prisma.GeneralExamAttemptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload>
+        }
+        createMany: {
+          args: Prisma.GeneralExamAttemptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.GeneralExamAttemptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload>[]
+        }
+        delete: {
+          args: Prisma.GeneralExamAttemptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload>
+        }
+        update: {
+          args: Prisma.GeneralExamAttemptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload>
+        }
+        deleteMany: {
+          args: Prisma.GeneralExamAttemptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.GeneralExamAttemptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.GeneralExamAttemptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload>[]
+        }
+        upsert: {
+          args: Prisma.GeneralExamAttemptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$GeneralExamAttemptPayload>
+        }
+        aggregate: {
+          args: Prisma.GeneralExamAttemptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateGeneralExamAttempt>
+        }
+        groupBy: {
+          args: Prisma.GeneralExamAttemptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeneralExamAttemptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.GeneralExamAttemptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.GeneralExamAttemptCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2277,6 +2652,64 @@ export const DocumentChunkScalarFieldEnum = {
 export type DocumentChunkScalarFieldEnum = (typeof DocumentChunkScalarFieldEnum)[keyof typeof DocumentChunkScalarFieldEnum]
 
 
+export const GeneralExamScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  type: 'type',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type GeneralExamScalarFieldEnum = (typeof GeneralExamScalarFieldEnum)[keyof typeof GeneralExamScalarFieldEnum]
+
+
+export const GeneralExamQuestionScalarFieldEnum = {
+  id: 'id',
+  generalExamId: 'generalExamId',
+  text: 'text',
+  difficulty: 'difficulty',
+  createdAt: 'createdAt'
+} as const
+
+export type GeneralExamQuestionScalarFieldEnum = (typeof GeneralExamQuestionScalarFieldEnum)[keyof typeof GeneralExamQuestionScalarFieldEnum]
+
+
+export const GeneralExamQuestionOptionScalarFieldEnum = {
+  id: 'id',
+  questionId: 'questionId',
+  text: 'text',
+  isCorrect: 'isCorrect'
+} as const
+
+export type GeneralExamQuestionOptionScalarFieldEnum = (typeof GeneralExamQuestionOptionScalarFieldEnum)[keyof typeof GeneralExamQuestionOptionScalarFieldEnum]
+
+
+export const GeneralExamAnswerScalarFieldEnum = {
+  id: 'id',
+  attemptId: 'attemptId',
+  questionId: 'questionId',
+  studentId: 'studentId',
+  optionId: 'optionId',
+  isCorrect: 'isCorrect',
+  createdAt: 'createdAt'
+} as const
+
+export type GeneralExamAnswerScalarFieldEnum = (typeof GeneralExamAnswerScalarFieldEnum)[keyof typeof GeneralExamAnswerScalarFieldEnum]
+
+
+export const GeneralExamAttemptScalarFieldEnum = {
+  id: 'id',
+  generalExamId: 'generalExamId',
+  studentId: 'studentId',
+  score: 'score',
+  totalScore: 'totalScore',
+  startedAt: 'startedAt',
+  submittedAt: 'submittedAt'
+} as const
+
+export type GeneralExamAttemptScalarFieldEnum = (typeof GeneralExamAttemptScalarFieldEnum)[keyof typeof GeneralExamAttemptScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2497,6 +2930,20 @@ export type EnumConversationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
 export type ListEnumConversationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConversationType[]'>
     
 
+
+/**
+ * Reference to a field of type 'GeneralExamType'
+ */
+export type EnumGeneralExamTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GeneralExamType'>
+    
+
+
+/**
+ * Reference to a field of type 'GeneralExamType[]'
+ */
+export type ListEnumGeneralExamTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GeneralExamType[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -2669,6 +3116,11 @@ export type GlobalOmitConfig = {
   message?: Prisma.MessageOmit
   externalResource?: Prisma.ExternalResourceOmit
   documentChunk?: Prisma.DocumentChunkOmit
+  generalExam?: Prisma.GeneralExamOmit
+  generalExamQuestion?: Prisma.GeneralExamQuestionOmit
+  generalExamQuestionOption?: Prisma.GeneralExamQuestionOptionOmit
+  generalExamAnswer?: Prisma.GeneralExamAnswerOmit
+  generalExamAttempt?: Prisma.GeneralExamAttemptOmit
 }
 
 /* Types for Logging */

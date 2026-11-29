@@ -2,16 +2,26 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Comment, Magnifier, Person } from "@gravity-ui/icons";
+
+import { Comment, Magnifier, Person, ArrowLeft } from "@gravity-ui/icons";
+
 import { Button, Input, Modal } from "@heroui/react";
 
 import { getAvailableUsers } from "@/actions/communication/get-users";
+
+/* =========================================
+   Types
+========================================= */
 
 type AvailableUser = {
   id: string;
   name: string | null;
   role: "STUDENT" | "TEACHER" | "ADMIN";
 };
+
+interface NewConversationDialogProps {
+  basePath?: string;
+}
 
 /* =========================================
    Helpers
@@ -47,7 +57,9 @@ const ROLE_GROUP_LABEL: Record<AvailableUser["role"], string> = {
    Component
 ========================================= */
 
-export default function NewConversationDialog() {
+export default function NewConversationDialog({
+  basePath = "/dashboard/messages",
+}: NewConversationDialogProps) {
   const router = useRouter();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -55,6 +67,10 @@ export default function NewConversationDialog() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
   const [navigatingId, setNavigatingId] = useState<string | null>(null);
+
+  /* =========================================
+     Open / Close
+  ========================================= */
 
   const handleOpenChange = async (open: boolean) => {
     setIsOpen(open);
@@ -84,6 +100,10 @@ export default function NewConversationDialog() {
     }
   };
 
+  /* =========================================
+     Filtering
+  ========================================= */
+
   const filteredUsers = useMemo(() => {
     const value = search.trim().toLowerCase();
 
@@ -91,10 +111,13 @@ export default function NewConversationDialog() {
 
     return users.filter((user) => {
       const name = user.name?.toLowerCase() ?? "";
-
       return name.includes(value);
     });
   }, [users, search]);
+
+  /* =========================================
+     Grouping
+  ========================================= */
 
   const groupedUsers = useMemo(() => {
     return ROLE_ORDER.map((role) => ({
@@ -105,10 +128,18 @@ export default function NewConversationDialog() {
 
   const showGroupLabels = groupedUsers.length > 1;
 
+  /* =========================================
+     Navigation
+  ========================================= */
+
   const handleSelectUser = (userId: string) => {
     setNavigatingId(userId);
-    router.push(`/dashboard/messages/new/${userId}`);
+    router.push(`${basePath}/new/${userId}`);
   };
+
+  /* =========================================
+     Render
+  ========================================= */
 
   return (
     <>
@@ -120,85 +151,125 @@ export default function NewConversationDialog() {
       <Modal.Backdrop
         isOpen={isOpen}
         onOpenChange={handleOpenChange}
-        isDismissable
+        isDismissable={navigatingId === null}
         variant="blur"
+        className="p-3"
       >
-        <Modal.Container placement="center" size="sm">
-          <Modal.Dialog className="max-h-[80vh]">
-            <Modal.CloseTrigger />
+        <Modal.Container
+          placement="center"
+          size="lg"
+          className="w-full max-w-[620px]"
+        >
+          <Modal.Dialog className="max-h-[85dvh] overflow-hidden rounded-2xl">
+            {/* Header */}
 
-            <Modal.Header>
-              <Modal.Icon className="bg-default text-foreground">
-                <Comment className="size-5" />
-              </Modal.Icon>
+            <Modal.Header className="border-b border-default-200 px-6 py-5">
+              <div className="flex w-full items-center gap-4">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent">
+                  <Comment className="size-5" />
+                </div>
 
-              <Modal.Heading>محادثة جديدة</Modal.Heading>
+                <div className="min-w-0 flex-1">
+                  <Modal.Heading className="text-lg font-semibold">
+                    محادثة جديدة
+                  </Modal.Heading>
+
+                  <p className="mt-1 text-sm text-default-500">
+                    اختر الشخص الذي تريد بدء المحادثة معه.
+                  </p>
+                </div>
+              </div>
             </Modal.Header>
 
-            <Modal.Body className="gap-4">
-              <div className="relative">
-                <Magnifier className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+            {/* Body */}
 
-                <Input
-                  fullWidth
-                  variant="secondary"
-                  aria-label="البحث عن مستخدم"
-                  placeholder="ابحث بالاسم..."
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  className="pr-10"
-                />
+            <Modal.Body className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden px-6 py-5">
+              {/* Fixed Search */}
+
+              <div className="shrink-0">
+                <div className="relative">
+                  <Magnifier className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-default-400" />
+
+                  <Input
+                    fullWidth
+                    variant="secondary"
+                    aria-label="البحث عن مستخدم"
+                    placeholder="ابحث عن اسم..."
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                    className="pr-10"
+                  />
+                </div>
+
+                {!loading && (
+                  <div className="mt-3 flex items-center justify-between">
+                    <p className="text-xs text-default-500">
+                      {search.trim() ? "نتائج البحث" : "المستخدمون المتاحون"}
+                    </p>
+
+                    <span className="text-xs tabular-nums text-default-400">
+                      {filteredUsers.length} مستخدم
+                    </span>
+                  </div>
+                )}
               </div>
 
-              <div className="max-h-[420px] overflow-y-auto">
+              {/* Scrollable Users Only */}
+
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
                 {loading ? (
-                  <div className="space-y-1">
+                  <div className="space-y-2">
                     {Array.from({ length: 5 }).map((_, index) => (
                       <div
                         key={index}
-                        className="flex items-center gap-3 p-3"
+                        className="flex items-center gap-3 rounded-xl border border-default-100 p-3"
                       >
-                        <div className="size-10 shrink-0 animate-pulse rounded-full bg-default" />
-                        <div className="flex-1 space-y-1.5">
-                          <div className="h-3 w-28 animate-pulse rounded-full bg-default" />
-                          <div className="h-2.5 w-14 animate-pulse rounded-full bg-default" />
+                        <div className="size-11 shrink-0 animate-pulse rounded-xl bg-default-100" />
+                        <div className="flex-1 space-y-2">
+                          <div className="h-3 w-32 animate-pulse rounded-full bg-default-100" />
+                          <div className="h-2.5 w-16 animate-pulse rounded-full bg-default-100" />
                         </div>
                       </div>
                     ))}
                   </div>
                 ) : filteredUsers.length === 0 ? (
-                  <div className="flex min-h-32 flex-col items-center justify-center gap-2 text-center">
-                    <div className="flex size-11 items-center justify-center rounded-full bg-default">
+                  <div className="flex min-h-56 flex-col items-center justify-center gap-3 text-center">
+                    <div className="flex size-14 items-center justify-center rounded-2xl bg-default-100 text-default-400">
                       {search ? (
-                        <Magnifier className="size-5 text-muted" />
+                        <Magnifier className="size-6" />
                       ) : (
-                        <Person className="size-5 text-muted" />
+                        <Person className="size-6" />
                       )}
                     </div>
 
-                    <p className="text-sm font-medium">
-                      {search
-                        ? "لا يوجد مستخدم مطابق للبحث"
-                        : "لا يوجد مستخدمون متاحون"}
-                    </p>
-
-                    {search && (
-                      <p className="text-xs text-muted">
-                        جرّب اسمًا مختلفًا
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">
+                        {search
+                          ? "لا يوجد مستخدم مطابق للبحث"
+                          : "لا يوجد مستخدمون متاحون"}
                       </p>
-                    )}
+                      <p className="mt-1 text-xs text-default-400">
+                        {search
+                          ? "جرّب البحث باستخدام اسم مختلف."
+                          : "لم يتم العثور على مستخدمين آخرين."}
+                      </p>
+                    </div>
                   </div>
                 ) : (
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     {groupedUsers.map((group) => (
-                      <div key={group.role}>
-                        {showGroupLabels && (
-                          <p className="mb-1 px-3 text-xs font-medium text-muted">
+                      <section key={group.role}>
+                        <div className="mb-2 flex items-center gap-2">
+                          <h3 className="text-xs font-semibold text-default-500">
                             {ROLE_GROUP_LABEL[group.role]}
-                          </p>
-                        )}
+                          </h3>
+                          <span className="rounded-md bg-default-100 px-1.5 py-0.5 text-[10px] font-medium text-default-500">
+                            {group.users.length}
+                          </span>
+                          <div className="h-px flex-1 bg-default-100" />
+                        </div>
 
-                        <div className="space-y-1">
+                        <div className="space-y-1.5">
                           {group.users.map((user) => {
                             const isNavigating = navigatingId === user.id;
 
@@ -208,49 +279,60 @@ export default function NewConversationDialog() {
                                 type="button"
                                 disabled={navigatingId !== null}
                                 onClick={() => handleSelectUser(user.id)}
-                                className="flex w-full items-center gap-3 rounded-xl p-3 text-right transition-colors hover:bg-default/60 disabled:opacity-50"
+                                className="group flex w-full items-center gap-3 rounded-xl border border-transparent p-3 text-right transition-all hover:border-default-200 hover:bg-default-50 disabled:cursor-not-allowed disabled:opacity-50"
                               >
                                 <div
                                   className={[
-                                    "flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
+                                    "flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-semibold",
                                     user.role === "TEACHER"
                                       ? "bg-accent/10 text-accent"
-                                      : "bg-default text-foreground/70",
+                                      : "bg-default-100 text-default-600",
                                   ].join(" ")}
                                 >
                                   {getInitials(user.name || "مستخدم")}
                                 </div>
 
                                 <div className="min-w-0 flex-1">
-                                  <p className="truncate text-sm font-medium">
+                                  <p className="truncate text-sm font-medium text-foreground">
                                     {user.name || "مستخدم"}
                                   </p>
-
-                                  {!showGroupLabels && (
-                                    <p className="mt-0.5 text-xs text-muted">
-                                      {getRoleLabel(user.role)}
-                                    </p>
-                                  )}
+                                  <p className="mt-1 text-xs text-default-400">
+                                    {getRoleLabel(user.role)}
+                                  </p>
                                 </div>
 
-                                {isNavigating && (
+                                {isNavigating ? (
                                   <span className="size-4 shrink-0 animate-spin rounded-full border-2 border-default-300 border-t-accent" />
+                                ) : (
+                                  <ArrowLeft className="size-4 shrink-0 text-default-300 opacity-0 transition-all group-hover:-translate-x-1 group-hover:text-default-500 group-hover:opacity-100" />
                                 )}
                               </button>
                             );
                           })}
                         </div>
-                      </div>
+                      </section>
                     ))}
                   </div>
                 )}
               </div>
             </Modal.Body>
 
-            <Modal.Footer>
-              <Button variant="secondary" onPress={() => setIsOpen(false)}>
-                إلغاء
-              </Button>
+            {/* Footer */}
+
+            <Modal.Footer className="border-t border-default-200 px-6 py-4">
+              <div className="flex w-full items-center justify-between gap-3">
+                <p className="text-xs text-default-400">
+                  اختر مستخدمًا لبدء محادثة خاصة.
+                </p>
+
+                <Button
+                  variant="secondary"
+                  onPress={() => handleOpenChange(false)}
+                  isDisabled={navigatingId !== null}
+                >
+                  إغلاق
+                </Button>
+              </div>
             </Modal.Footer>
           </Modal.Dialog>
         </Modal.Container>

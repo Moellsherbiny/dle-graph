@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   BookOpen,
@@ -102,9 +101,7 @@ export default async function TeacherPage() {
       {/* Statistics */}
       <section>
         <div className="mb-4">
-          <h2 className="text-lg font-bold text-foreground">
-            نظرة عامة
-          </h2>
+          <h2 className="text-lg font-bold text-foreground">نظرة عامة</h2>
           <p className="mt-1 text-sm text-default-500">
             ملخص شامل لإحصائياتك التعليمية.
           </p>
@@ -147,9 +144,7 @@ export default async function TeacherPage() {
         <div className="rounded-2xl border border-default-200 bg-content1 xl:col-span-2">
           <div className="flex items-center justify-between border-b border-default-200 p-5">
             <div>
-              <h2 className="font-bold text-foreground">
-                آخر الأنشطة
-              </h2>
+              <h2 className="font-bold text-foreground">آخر الأنشطة</h2>
               <p className="mt-1 text-xs text-default-500">
                 أحدث أنشطة الطلاب في الاختبارات.
               </p>
@@ -312,7 +307,7 @@ export default async function TeacherPage() {
           الوصول السريع
         </h2>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Link
             href="/teacher/students"
             className="group flex items-center gap-4 rounded-2xl border border-default-200 bg-content1 p-5 transition hover:border-primary/40 hover:bg-default-50 dark:hover:bg-default-100/5"
@@ -321,9 +316,7 @@ export default async function TeacherPage() {
               <Users size={22} />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-foreground">
-                إدارة الطلاب
-              </h3>
+              <h3 className="font-semibold text-foreground">إدارة الطلاب</h3>
               <p className="mt-1 text-xs text-default-500">
                 عرض الطلاب ومتابعة أدائهم.
               </p>
@@ -342,9 +335,7 @@ export default async function TeacherPage() {
               <BookOpen size={22} />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-foreground">
-                إدارة الدروس
-              </h3>
+              <h3 className="font-semibold text-foreground">إدارة الدروس</h3>
               <p className="mt-1 text-xs text-default-500">
                 متابعة محتوى الدروس التعليمية.
               </p>
@@ -363,13 +354,34 @@ export default async function TeacherPage() {
               <ChartColumn size={22} />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-foreground">
-                تقارير الأداء
-              </h3>
+              <h3 className="font-semibold text-foreground">تقارير الأداء</h3>
               <p className="mt-1 text-xs text-default-500">
                 تحليل تقدم الطلاب ونتائجهم.
               </p>
             </div>
+            <ArrowUpRight
+              size={18}
+              className="text-default-400 transition group-hover:text-primary"
+            />
+          </Link>
+
+          <Link
+            href="/teacher/pre-post-results"
+            className="group flex items-center gap-4 rounded-2xl border border-default-200 bg-content1 p-5 transition hover:border-primary/40 hover:bg-default-50 dark:hover:bg-default-100/5"
+          >
+            <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <ClipboardList size={22} />
+            </div>
+
+            <div className="flex-1">
+              <h3 className="font-semibold text-foreground">
+                نتائج الاختبارات
+              </h3>
+              <p className="mt-1 text-xs text-default-500">
+                مراجعة نتائج الطلاب وإجاباتهم.
+              </p>
+            </div>
+
             <ArrowUpRight
               size={18}
               className="text-default-400 transition group-hover:text-primary"

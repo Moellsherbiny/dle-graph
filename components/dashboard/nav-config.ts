@@ -1,9 +1,9 @@
+
 import {
   House,
   BookOpen,
   ChartColumn,
   Person,
-  Gear,
   Persons,
   Comment,
 } from "@gravity-ui/icons";
@@ -72,11 +72,12 @@ export const teacherMainNavItems: NavItem[] = [
     description: "تحليل تقدم الطلاب ونتائجهم",
   },
 ];
+
 /* =========================================
    Communication
 ========================================= */
 
-export const communicationNavItems: NavItem[] = [
+export const studentCommunicationNavItems: NavItem[] = [
   {
     label: "الرسائل",
     href: "/dashboard/messages",
@@ -85,14 +86,32 @@ export const communicationNavItems: NavItem[] = [
   },
 ];
 
+export const teacherCommunicationNavItems: NavItem[] = [
+  {
+    label: "الرسائل",
+    href: "/teacher/messages",
+    icon: Comment,
+    description: "التواصل مع الطلاب وإدارة المحادثات",
+  },
+];
+
 /* =========================================
-   Shared Account
+   Account
 ========================================= */
 
-export const accountNavItems: NavItem[] = [
+export const studentAccountNavItems: NavItem[] = [
   {
     label: "الملف الشخصي",
     href: "/dashboard/profile",
+    icon: Person,
+    description: "عرض وتعديل بياناتك الشخصية",
+  },
+];
+
+export const teacherAccountNavItems: NavItem[] = [
+  {
+    label: "الملف الشخصي",
+    href: "/teacher/profile",
     icon: Person,
     description: "عرض وتعديل بياناتك الشخصية",
   },
@@ -107,23 +126,23 @@ export function getNavItems(role: UserRole) {
     case "TEACHER":
       return {
         main: teacherMainNavItems,
-        communication: communicationNavItems,
-        account: accountNavItems,
+        communication: teacherCommunicationNavItems,
+        account: teacherAccountNavItems,
       };
 
     case "ADMIN":
       return {
         main: teacherMainNavItems,
-        communication: communicationNavItems,
-        account: accountNavItems,
+        communication: teacherCommunicationNavItems,
+        account: teacherAccountNavItems
       };
 
     case "STUDENT":
     default:
       return {
         main: studentMainNavItems,
-        communication: communicationNavItems,
-        account: accountNavItems,
+        communication: studentCommunicationNavItems,
+        account: studentAccountNavItems,
       };
   }
 }
@@ -135,8 +154,10 @@ export function getNavItems(role: UserRole) {
 const allNavItems = [
   ...studentMainNavItems,
   ...teacherMainNavItems,
-  ...communicationNavItems,
-  ...accountNavItems,
+  ...studentCommunicationNavItems,
+  ...teacherCommunicationNavItems,
+  ...teacherAccountNavItems,
+  ...studentAccountNavItems
 ];
 
 export function getPageMeta(

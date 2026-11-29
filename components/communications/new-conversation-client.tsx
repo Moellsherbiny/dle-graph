@@ -2,12 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-
-import {
-  ArrowLeft,
-  PaperPlane,
-  Person,
-} from "@gravity-ui/icons";
+import { sendMessage } from "@/actions/communication/send-message";
+import { ArrowLeft, PaperPlane, Person } from "@gravity-ui/icons";
 
 import { Button, Input } from "@heroui/react";
 
@@ -21,10 +17,12 @@ interface ConversationUser {
 
 interface NewConversationClientProps {
   user: ConversationUser;
+  basePath?: string;
 }
 
 export default function NewConversationClient({
   user,
+  basePath = "/dashboard/messages",
 }: NewConversationClientProps) {
   const router = useRouter();
 
@@ -39,43 +37,26 @@ export default function NewConversationClient({
         : "مدير";
 
   const handleBack = () => {
-    router.back();
+    router.push(basePath);
   };
 
   const handleSend = async () => {
     const content = message.trim();
 
-    if (!content || sending) {
-      return;
-    }
+    if (!content || sending) return;
 
     setSending(true);
 
     try {
-      /*
-       * هنضيف هنا Server Action إرسال الرسالة.
-       *
-       * الـ Action هو اللي هيعمل:
-       * 1. البحث عن Conversation موجودة بين الطرفين.
-       * 2. لو موجودة يستخدمها.
-       * 3. لو مش موجودة ينشئ Conversation.
-       * 4. ينشئ المشاركين.
-       * 5. يحفظ أول Message.
-       * 6. يرجع conversationId.
-       */
+      const result = await sendMessage(user.id, content);
 
-      console.log("SEND MESSAGE", {
-        recipientId: user.id,
-        content,
-      });
+      if (!result.success) {
+        console.error(result.error);
+        return;
+      }
 
-      /*
-       * مؤقتًا فقط:
-       * بعد ما نعمل الـ Server Action هنستبدل الجزء ده
-       * بـ router.replace(`/dashboard/messages/${conversationId}`)
-       */
-
-      setMessage("");
+      router.replace(`${basePath}/${result.conversationId}`);
+      router.refresh();
     } catch (error) {
       console.error("SEND_MESSAGE_ERROR:", error);
     } finally {
@@ -84,9 +65,12 @@ export default function NewConversationClient({
   };
 
   return (
-    <div className="mx-auto flex h-[calc(100vh-120px)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border bg-background">
+    <div
+      dir="rtl"
+      className="mx-auto flex h-[calc(100vh-120px)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-default-200 bg-background"
+    >
       {/* Header */}
-      <div className="flex items-center gap-3 border-b px-4 py-4">
+      <div className="flex items-center gap-3 border-b border-default-200 px-4 py-4">
         <Button
           isIconOnly
           variant="tertiary"
@@ -105,9 +89,7 @@ export default function NewConversationClient({
             {user.name || "مستخدم"}
           </h1>
 
-          <p className="text-xs text-muted">
-            {roleLabel}
-          </p>
+          <p className="text-xs text-muted">{roleLabel}</p>
         </div>
       </div>
 
@@ -118,19 +100,17 @@ export default function NewConversationClient({
             <Person className="size-7 text-muted" />
           </div>
 
-          <h2 className="text-base font-semibold">
-            ابدأ المحادثة
-          </h2>
+          <h2 className="text-base font-semibold">ابدأ المحادثة</h2>
 
           <p className="mt-2 text-sm leading-6 text-muted">
-            لم تبدأ هذه المحادثة بعد. أرسل أول رسالة
-            للبدء في التواصل مع {user.name || "هذا المستخدم"}.
+            لم تبدأ هذه المحادثة بعد. أرسل أول رسالة للبدء في التواصل مع{" "}
+            {user.name || "هذا المستخدم"}.
           </p>
         </div>
       </div>
 
       {/* Composer */}
-      <div className="border-t bg-background p-4">
+      <div className="border-t border-default-200 bg-background p-4">
         <div className="flex items-end gap-2">
           <Input
             fullWidth
@@ -138,14 +118,9 @@ export default function NewConversationClient({
             aria-label="اكتب رسالتك"
             placeholder="اكتب رسالتك..."
             value={message}
-            onChange={(event) =>
-              setMessage(event.target.value)
-            }
+            onChange={(event) => setMessage(event.target.value)}
             onKeyDown={(event) => {
-              if (
-                event.key === "Enter" &&
-                !event.shiftKey
-              ) {
+              if (event.key === "Enter" && !event.shiftKey) {
                 event.preventDefault();
                 handleSend();
               }

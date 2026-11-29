@@ -339,3 +339,78 @@ enum ConversationType {
   LESSON
   GENERAL
 }
+
+
+enum GeneralExamType {
+  PRE
+  POST
+}
+
+model GeneralExam {
+  id        String          @id @default(cuid())
+  title     String
+  type      GeneralExamType @default(POST)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  questions GeneralExamQuestion[]
+  attempts  GeneralExamAttempt[]
+}
+
+model GeneralExamQuestion {
+  id            String             @id @default(cuid())
+  generalExamId String
+  text          String
+  difficulty    QuestionDifficulty @default(MEDIUM)
+  createdAt     DateTime           @default(now())
+
+  answers     GeneralExamAnswer[]
+  options     GeneralExamQuestionOption[]
+  generalExam GeneralExam @relation(fields: [generalExamId], references: [id], onDelete: Cascade)
+
+  @@index([generalExamId, difficulty])
+}
+
+model GeneralExamQuestionOption {
+  id         String  @id @default(cuid())
+  questionId String
+  text       String
+  isCorrect  Boolean @default(false)
+
+  question GeneralExamQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answers  GeneralExamAnswer[]
+
+  @@index([questionId])
+}
+
+model GeneralExamAnswer {
+  id         String   @id @default(cuid())
+  attemptId  String
+  questionId String
+  studentId  String
+  optionId   String?
+  isCorrect  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  attempt  GeneralExamAttempt        @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question GeneralExamQuestion       @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  option   GeneralExamQuestionOption? @relation(fields: [optionId], references: [id], onDelete: SetNull)
+
+  @@unique([attemptId, questionId])
+  @@index([studentId, questionId])
+}
+
+model GeneralExamAttempt {
+  id            String    @id @default(cuid())
+  generalExamId String
+  studentId     String
+  score         Float     @default(0)
+  totalScore    Float     @default(0)
+  startedAt     DateTime  @default(now())
+  submittedAt   DateTime?
+
+  exam    GeneralExam        @relation(fields: [generalExamId], references: [id], onDelete: Cascade)
+  answers GeneralExamAnswer[]
+
+  @@unique([studentId, generalExamId])
+}

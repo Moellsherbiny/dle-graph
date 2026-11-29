@@ -20,30 +20,24 @@ export default async function DashboardPage() {
           ? {
               id: data.course.id,
               title: data.course.title,
-              description:
-                data.course.description,
-              totalLessons:
-                data.course.totalLessons,
-              completedLessons:
-                data.course.completedLessons,
-              progress:
-                data.course.progress,
-              currentLesson:
-                data.currentLesson
-                  ? {
-                      id:
-                        data.currentLesson.id,
-                      title:
-                        data.currentLesson.title,
-                      order:
-                        data.currentLesson.order,
-                    }
-                  : null,
+              description: data.course.description,
+              totalLessons: data.course.totalLessons,
+              completedLessons: data.course.completedLessons,
+              progress: data.course.progress,
+              currentLesson: data.currentLesson
+                ? {
+                    id: data.currentLesson.id,
+                    title: data.currentLesson.title,
+                    order: data.currentLesson.order,
+                  }
+                : null,
             }
           : null
       }
       stats={data.stats}
       latestAttempt={data.latestAttempt}
+      preAttempt={data.preAttempt ?? null}
+      postAttempt={data.postAttempt ?? null}
     />
   );
 }

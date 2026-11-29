@@ -1,12 +1,16 @@
+
 import { redirect } from "next/navigation";
 
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
 import LessonsClient from "@/components/lessons/lessons-page-client";
+import { checkPreQuizGuard } from "@/lib/helpers/pre-quiz-guard";
 
 export default async function LessonsPage() {
   const session = await auth();
+
+  await checkPreQuizGuard();
 
   if (!session?.user?.id) {
     redirect("/login");
@@ -18,94 +22,130 @@ export default async function LessonsPage() {
 
   const studentId = session.user.id;
 
-  const enrollment = await prisma.enrollment.findFirst({
-    where: {
-      studentId,
-    },
-    select: {
-      course: {
-        select: {
-          id: true,
-          title: true,
-          description: true,
+  // Fetch enrolled course and the latest post-test.
+  const [enrollment, postExam] = await Promise.all([
+    prisma.enrollment.findFirst({
+      where: {
+        studentId,
+      },
+      select: {
+        course: {
+          select: {
+            id: true,
+            title: true,
+            description: true,
 
-          lessons: {
-            orderBy: {
-              order: "asc",
-            },
-
-            select: {
-              id: true,
-              title: true,
-              order: true,
-
-              progress: {
-                where: {
-                  studentId,
-                },
-                select: {
-                  status: true,
-                  bestScore: true,
-                  attemptsCount: true,
-                  unlockedAt: true,
-                  completedAt: true,
-                },
-                take: 1,
+            lessons: {
+              orderBy: {
+                order: "asc",
               },
 
-              _count: {
-                select: {
-                  contentVariants: true,
-                  questions: true,
+              select: {
+                id: true,
+                title: true,
+                order: true,
+
+                progress: {
+                  where: {
+                    studentId,
+                  },
+                  select: {
+                    status: true,
+                    bestScore: true,
+                    attemptsCount: true,
+                    unlockedAt: true,
+                    completedAt: true,
+                  },
+                  take: 1,
+                },
+
+                _count: {
+                  select: {
+                    contentVariants: true,
+                    questions: true,
+                  },
                 },
               },
             },
           },
         },
       },
-    },
-  });
+    }),
 
+    prisma.generalExam.findFirst({
+      where: {
+        type: "POST",
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+      select: {
+        id: true,
+        title: true,
+      },
+    }),
+  ]);
+
+  // Get the student's post-test attempt.
+  const postExamAttempt = postExam
+    ? await prisma.generalExamAttempt.findFirst({
+        where: {
+          studentId,
+          generalExamId: postExam.id,
+        },
+        select: {
+          submittedAt: true,
+        },
+      })
+    : null;
+
+  const formattedPostTest = postExam
+    ? {
+        id: postExam.id,
+        title: postExam.title,
+        status: postExamAttempt?.submittedAt
+          ? ("COMPLETED" as const)
+          : ("NOT_STARTED" as const),
+      }
+    : null;
+
+  // No enrolled course.
   if (!enrollment?.course) {
-    return <LessonsClient course={null} />;
+    return (
+      <LessonsClient
+        course={null}
+        postTest={formattedPostTest}
+      />
+    );
   }
 
   const lessons = enrollment.course.lessons;
 
+  // Format lesson progress and availability.
   const formattedLessons = lessons.map((lesson, index) => {
     const progress = lesson.progress[0];
 
     const isPassed = progress?.status === "PASSED";
 
     /*
-     * الدرس الأول متاح دائمًا.
+     * The first lesson is always available.
      *
-     * أي درس بعده لا يفتح إلا إذا كان
-     * الدرس السابق PASSED.
+     * Every following lesson is unlocked only
+     * when the previous lesson is PASSED.
      */
     const previousLesson = lessons[index - 1];
-
     const previousProgress = previousLesson?.progress[0];
 
-    const previousPassed =
-      previousProgress?.status === "PASSED";
+    const previousPassed = previousProgress?.status === "PASSED";
 
-    let status:
-      | "LOCKED"
-      | "AVAILABLE"
-      | "IN_PROGRESS"
-      | "PASSED";
+    let status: "LOCKED" | "AVAILABLE" | "IN_PROGRESS" | "PASSED";
 
     if (isPassed) {
       status = "PASSED";
     } else if (index === 0) {
-      status = progress
-        ? "IN_PROGRESS"
-        : "AVAILABLE";
+      status = progress ? "IN_PROGRESS" : "AVAILABLE";
     } else if (previousPassed) {
-      status = progress
-        ? "IN_PROGRESS"
-        : "AVAILABLE";
+      status = progress ? "IN_PROGRESS" : "AVAILABLE";
     } else {
       status = "LOCKED";
     }
@@ -120,11 +160,8 @@ export default async function LessonsPage() {
       bestScore: progress?.bestScore ?? 0,
       attemptsCount: progress?.attemptsCount ?? 0,
 
-      unlockedAt:
-        progress?.unlockedAt?.toISOString() ?? null,
-
-      completedAt:
-        progress?.completedAt?.toISOString() ?? null,
+      unlockedAt: progress?.unlockedAt?.toISOString() ?? null,
+      completedAt: progress?.completedAt?.toISOString() ?? null,
 
       contentCount: lesson._count.contentVariants,
       questionCount: lesson._count.questions,
@@ -139,6 +176,7 @@ export default async function LessonsPage() {
         description: enrollment.course.description,
         lessons: formattedLessons,
       }}
+      postTest={formattedPostTest}
     />
   );
 }

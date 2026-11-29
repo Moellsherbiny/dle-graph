@@ -399,6 +399,23 @@ export type EnumConversationTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumConversationTypeFilter<$PrismaModel>
 }
 
+export type EnumGeneralExamTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.GeneralExamType | Prisma.EnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.GeneralExamType[] | Prisma.ListEnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GeneralExamType[] | Prisma.ListEnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGeneralExamTypeFilter<$PrismaModel> | $Enums.GeneralExamType
+}
+
+export type EnumGeneralExamTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GeneralExamType | Prisma.EnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.GeneralExamType[] | Prisma.ListEnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GeneralExamType[] | Prisma.ListEnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGeneralExamTypeWithAggregatesFilter<$PrismaModel> | $Enums.GeneralExamType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGeneralExamTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGeneralExamTypeFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -757,6 +774,23 @@ export type NestedEnumConversationTypeWithAggregatesFilter<$PrismaModel = never>
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumConversationTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumConversationTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumGeneralExamTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.GeneralExamType | Prisma.EnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.GeneralExamType[] | Prisma.ListEnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GeneralExamType[] | Prisma.ListEnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGeneralExamTypeFilter<$PrismaModel> | $Enums.GeneralExamType
+}
+
+export type NestedEnumGeneralExamTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.GeneralExamType | Prisma.EnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.GeneralExamType[] | Prisma.ListEnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.GeneralExamType[] | Prisma.ListEnumGeneralExamTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumGeneralExamTypeWithAggregatesFilter<$PrismaModel> | $Enums.GeneralExamType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumGeneralExamTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumGeneralExamTypeFilter<$PrismaModel>
 }
 
 

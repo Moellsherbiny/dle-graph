@@ -15,6 +15,7 @@ export default async function MessagesPage() {
 
   return (
     <MessagesClient
+      basePath="/dashboard/messages"
       conversations={
         result.success
           ? result.conversations

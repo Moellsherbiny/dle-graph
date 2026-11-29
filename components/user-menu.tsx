@@ -44,8 +44,8 @@ export function UserMenu() {
 
   const displayName = user.name ?? "حسابي";
   const roleLabel = ROLE_LABELS[role] ?? "مستخدم";
-  const dashboardHref = DASHBOARD_HREF[role] ?? "/dashboard";
-
+  const isTeacher = role === "TEACHER";    
+  const dashboardHref = isTeacher ? "/teacher" : "/dashboard";
   const userInitial = (user.name?.trim() || user.email?.trim() || "U")
     .charAt(0)
     .toUpperCase();
@@ -89,10 +89,7 @@ export function UserMenu() {
                 router.push(dashboardHref);
                 break;
               case "profile":
-                router.push("/dashboard/profile");
-                break;
-              case "settings":
-                router.push("/dashboard/settings");
+                router.push(isTeacher ? "/teacher/profile" : "/dashboard/profile");
                 break;
               case "logout":
                 signOut({ callbackUrl: "/" });

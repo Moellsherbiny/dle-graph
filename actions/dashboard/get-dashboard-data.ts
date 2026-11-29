@@ -145,7 +145,7 @@ export async function getDashboardData() {
         user: {
           id: user.id,
           name: user.name,
-          image: user.image,    
+          image: user.image,
           role: user.role,
         },
 
@@ -179,16 +179,59 @@ export async function getDashboardData() {
   // =========================================================
 
   const progressMap = new Map(
-    user.lessonProgress.map((progress) => [
-      progress.lessonId,
-      progress,
-    ]),
+    user.lessonProgress.map((progress) => [progress.lessonId, progress]),
   );
 
   // =========================================================
   // Lessons
   // =========================================================
+const preAttempt = await prisma.generalExamAttempt.findFirst({
+  where: {
+    studentId: user.id,
+    exam: {
+      type: "PRE",
+    },
+    submittedAt: {
+      not: null,
+    },
+  },
+  orderBy: {
+    submittedAt: "desc",
+  },
+  include: {
+    exam: {
+      select: {
+        id: true,
+        title: true,
+        type: true,
+      },
+    },
+  },
+});
 
+const postAttempt = await prisma.generalExamAttempt.findFirst({
+  where: {
+    studentId: user.id,
+    exam: {
+      type: "POST",
+    },
+    submittedAt: {
+      not: null,
+    },
+  },
+  orderBy: {
+    submittedAt: "desc",
+  },
+  include: {
+    exam: {
+      select: {
+        id: true,
+        title: true,
+        type: true,
+      },
+    },
+  },
+});
   const lessons = course.lessons.map((lesson) => {
     const progress = progressMap.get(lesson.id);
 
@@ -201,20 +244,15 @@ export async function getDashboardData() {
 
       bestScore: progress?.bestScore ?? 0,
 
-      attemptsCount:
-        progress?.attemptsCount ?? 0,
+      attemptsCount: progress?.attemptsCount ?? 0,
 
-      unlockedAt:
-        progress?.unlockedAt ?? null,
+      unlockedAt: progress?.unlockedAt ?? null,
 
-      completedAt:
-        progress?.completedAt ?? null,
+      completedAt: progress?.completedAt ?? null,
 
-      questionsCount:
-        lesson._count.questions,
+      questionsCount: lesson._count.questions,
 
-      examsCount:
-        lesson._count.exams,
+      examsCount: lesson._count.exams,
     };
   });
 
@@ -229,54 +267,37 @@ export async function getDashboardData() {
   ).length;
 
   const progress =
-    totalLessons > 0
-      ? Math.round(
-          (completedLessons / totalLessons) * 100,
-        )
-      : 0;
+    totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
 
   // =========================================================
   // Current Lesson
   // =========================================================
 
   const currentLesson =
-    lessons.find(
-      (lesson) =>
-        lesson.status === "IN_PROGRESS",
-    ) ??
-    lessons.find(
-      (lesson) =>
-        lesson.status === "AVAILABLE",
-    ) ??
-    lessons.find(
-      (lesson) =>
-        lesson.status !== "PASSED",
-    ) ??
+    lessons.find((lesson) => lesson.status === "IN_PROGRESS") ??
+    lessons.find((lesson) => lesson.status === "AVAILABLE") ??
+    lessons.find((lesson) => lesson.status !== "PASSED") ??
     null;
 
   // =========================================================
   // Exam Statistics
   // =========================================================
 
-  const totalAttempts =
-    user.examAttempts.length;
+  const totalAttempts = user.examAttempts.length;
 
-  const passedAttempts =
-    user.examAttempts.filter(
-      (attempt) => attempt.passed,
-    ).length;
+  const passedAttempts = user.examAttempts.filter(
+    (attempt) => attempt.passed,
+  ).length;
 
-  const failedAttempts =
-    user.examAttempts.filter(
-      (attempt) => !attempt.passed,
-    ).length;
+  const failedAttempts = user.examAttempts.filter(
+    (attempt) => !attempt.passed,
+  ).length;
 
   const averageScore =
     totalAttempts > 0
       ? Math.round(
           user.examAttempts.reduce(
-            (total, attempt) =>
-              total + attempt.score,
+            (total, attempt) => total + attempt.score,
             0,
           ) / totalAttempts,
         )
@@ -286,70 +307,54 @@ export async function getDashboardData() {
   // Latest Attempt
   // =========================================================
 
-  const latestAttempt =
-    user.examAttempts[0] ?? null;
+  const latestAttempt = user.examAttempts[0] ?? null;
 
   // =========================================================
   // Recent Attempts
   // =========================================================
 
-  const recentAttempts =
-    user.examAttempts.slice(0, 5).map(
-      (attempt) => ({
-        id: attempt.id,
-        examId: attempt.examId,
-        attemptNumber:
-          attempt.attemptNumber,
+  const recentAttempts = user.examAttempts.slice(0, 5).map((attempt) => ({
+    id: attempt.id,
+    examId: attempt.examId,
+    attemptNumber: attempt.attemptNumber,
 
-        score: attempt.score,
+    score: attempt.score,
 
-        passed: attempt.passed,
+    passed: attempt.passed,
 
-        startedAt: attempt.startedAt,
-        submittedAt:
-          attempt.submittedAt,
+    startedAt: attempt.startedAt,
+    submittedAt: attempt.submittedAt,
 
-        exam: {
-          id: attempt.exam.id,
-          type: attempt.exam.type,
+    exam: {
+      id: attempt.exam.id,
+      type: attempt.exam.type,
 
-          lessonId:
-            attempt.exam.lessonId,
+      lessonId: attempt.exam.lessonId,
 
-          courseId:
-            attempt.exam.courseId,
+      courseId: attempt.exam.courseId,
 
-          lesson:
-            attempt.exam.lesson,
-        },
-      }),
-    );
+      lesson: attempt.exam.lesson,
+    },
+  }));
 
   // =========================================================
   // Course Completion
   // =========================================================
 
   const isCourseCompleted =
-    totalLessons > 0 &&
-    completedLessons === totalLessons;
+    totalLessons > 0 && completedLessons === totalLessons;
 
   // =========================================================
   // Final Exam Status
   // =========================================================
 
-  const finalExamAttempts =
-    user.examAttempts.filter(
-      (attempt) =>
-        attempt.exam.type === "FINAL_EXAM",
-    );
+  const finalExamAttempts = user.examAttempts.filter(
+    (attempt) => attempt.exam.type === "FINAL_EXAM",
+  );
 
-  const hasFinalExamAttempt =
-    finalExamAttempts.length > 0;
+  const hasFinalExamAttempt = finalExamAttempts.length > 0;
 
-  const finalExamPassed =
-    finalExamAttempts.some(
-      (attempt) => attempt.passed,
-    );
+  const finalExamPassed = finalExamAttempts.some((attempt) => attempt.passed);
 
   // =========================================================
   // Return
@@ -363,7 +368,7 @@ export async function getDashboardData() {
         id: user.id,
         name: user.name,
         image: user.image,
-    
+
         role: user.role,
       },
 
@@ -378,11 +383,9 @@ export async function getDashboardData() {
 
         progress,
 
-        isCompleted:
-          isCourseCompleted,
+        isCompleted: isCourseCompleted,
 
-        enrolledAt:
-          enrollment.enrolledAt,
+        enrolledAt: enrollment.enrolledAt,
       },
 
       lessons,
@@ -408,18 +411,16 @@ export async function getDashboardData() {
       recentAttempts,
 
       finalExam: {
-        hasAttempt:
-          hasFinalExamAttempt,
+        hasAttempt: hasFinalExamAttempt,
 
-        passed:
-          finalExamPassed,
+        passed: finalExamPassed,
 
-        attempts:
-          finalExamAttempts.length,
+        attempts: finalExamAttempts.length,
       },
 
-      studentProfile:
-        user.studentProfile,
+      studentProfile: user.studentProfile,
+      preAttempt,
+      postAttempt,
     },
   };
 }

@@ -75,3 +75,11 @@ export const ConversationType = {
 } as const
 
 export type ConversationType = (typeof ConversationType)[keyof typeof ConversationType]
+
+
+export const GeneralExamType = {
+  PRE: 'PRE',
+  POST: 'POST'
+} as const
+
+export type GeneralExamType = (typeof GeneralExamType)[keyof typeof GeneralExamType]

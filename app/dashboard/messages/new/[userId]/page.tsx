@@ -24,7 +24,6 @@ export default async function NewConversationPage({
 
   const currentUserId = session.user.id;
 
-  // منع مراسلة النفس
   if (currentUserId === userId) {
     redirect("/dashboard/messages");
   }
@@ -47,6 +46,7 @@ export default async function NewConversationPage({
   return (
     <NewConversationClient
       user={user}
+      basePath="/dashboard/messages"
     />
   );
 }
