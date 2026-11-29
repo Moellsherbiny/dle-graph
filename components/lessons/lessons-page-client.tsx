@@ -596,7 +596,7 @@ export default function LessonsClient({
                   </div>
                 ) : canTakePostTest ? (
                   <Link
-                    href={`/dashboard/general-exam/${postTest.id}`}
+                    href={`/dashboard/general-exams/${postTest.id}`}
                     className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/25 sm:w-auto"
                   >
                     إجراء الاختبار البعدي
